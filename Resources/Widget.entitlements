@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- macOS exige que los widgets corran aislados. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Único acceso fuera del aislamiento: leer la carpeta donde Capa deja el estado y la foto. -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/Library/Application Support/Capa/Shared/</string>
+	</array>
+</dict>
+</plist>
