@@ -1,0 +1,8 @@
+# Files the installer writes into this folder
+registro.txt
+errores.txt
+avisos.txt
+diagnostico.txt
+
+# macOS
+.DS_Store
