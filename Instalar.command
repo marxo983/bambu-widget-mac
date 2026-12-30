@@ -2,7 +2,7 @@
 #
 # Capa — compila la app y su widget con las herramientas de Apple y los instala.
 #
-#   Doble clic en este archivo, o en Terminal:   bash Instalar.command
+#   En Terminal, dentro de esta carpeta:   bash Instalar.command
 #
 #   Opciones:
 #     --diagnostico   reúne información para averiguar por qué algo no funciona
@@ -27,7 +27,7 @@ say()  { printf '%s\n' "$*"; }
 step() { printf '\n▸ %s\n' "$*"; }
 fail() { printf '\n✖ %s\n' "$*"; }
 
-# Muestra los errores de compilación y los deja listos para pegarlos en el chat.
+# Muestra los errores de compilación y los deja listos para pegarlos en un issue.
 show_compile_errors() {
     local file="$1" what="$2"
     cp "$file" "$PROJECT/errores.txt" 2>/dev/null || true
@@ -247,7 +247,7 @@ build_and_install() {
     say "     el tamaño que quieras."
     if (( adhoc == 1 )); then
         say ""
-        say "Nota: firmé la app localmente porque este Mac no tiene un certificado de Apple."
+        say "Nota: la app quedó con firma local, sin un certificado de Apple."
         say "Algunas versiones de macOS no muestran widgets firmados así. Si «Capa» no aparece"
         say "en la galería, o el widget queda en blanco, mira «Si el widget no aparece» en LEEME.md."
         say "Mientras tanto funciona la tarjeta del escritorio: menú de Capa › Tarjeta en el escritorio."
@@ -258,6 +258,22 @@ build_and_install() {
 run_once() {
     build_and_install 2>&1 | tee "$LOG"
     return "${PIPESTATUS[0]}"
+}
+
+# Quita datos personales del diagnóstico para que se pueda pegar en un sitio
+# público: los nombres de los certificados (suelen llevar el correo del Apple ID),
+# el identificador de equipo, el nombre de usuario en las rutas y los nombres de
+# la impresora y del archivo que se imprime. LC_ALL=C hace que sed trate el texto
+# como bytes y no se detenga si algún mensaje del sistema trae caracteres raros.
+redact() {
+    LC_ALL=C sed -E \
+        -e 's/[0-9A-F]{40} "(Apple Development|Apple Distribution|Mac Developer|Developer ID Application|Developer ID Installer)[^"]*"/"\1"/' \
+        -e 's/[0-9A-F]{40} "[^"]*"/"(otro certificado)"/' \
+        -e 's/(Authority=[^:]+):.*/\1/' \
+        -e 's/(TeamIdentifier=)[A-Z0-9]{10}$/\1(oculto)/' \
+        -e 's/[A-Z0-9]{10}\.(com\.capawidget)/(oculto).\1/g' \
+        -e 's#/Users/[^/ ]+#~#g' \
+        -e 's/"(printerName|jobName)":"([^"\\]|\\.)*"/"\1":"(oculto)"/g'
 }
 
 # Reúne lo necesario para averiguar por qué el widget o la conexión no funcionan.
@@ -294,7 +310,7 @@ diagnose() {
     pluginkit -m -v -i "$WIDGET_ID" 2>&1 | sed 's/^/  /'
 
     step "Datos compartidos con el widget"
-    ls -la "$HOME/Library/Application Support/Capa/Shared" 2>&1 | sed 's/^/  /'
+    ls -lan "$HOME/Library/Application Support/Capa/Shared" 2>&1 | sed 's/^/  /'
     if [[ -f "$HOME/Library/Application Support/Capa/Shared/estado.json" ]]; then
         say "  estado.json: $(cat "$HOME/Library/Application Support/Capa/Shared/estado.json")"
     fi
@@ -311,12 +327,14 @@ sources_signature() {
 
 case "${1:-}" in
     --diagnostico)
-        diagnose 2>&1 | tee "$PROJECT/diagnostico.txt"
+        diagnose 2>&1 | redact | tee "$PROJECT/diagnostico.txt"
         if command -v pbcopy >/dev/null 2>&1; then
             pbcopy < "$PROJECT/diagnostico.txt"
             say ""
             say "Copié el diagnóstico al portapapeles (⌘V para pegarlo, por ejemplo en un issue del repositorio)."
         fi
+        say "Oculté los nombres de tus certificados, tu usuario y los nombres de la impresora y del archivo."
+        say "Aun así, léelo antes de publicarlo."
         ;;
     --desinstalar)
         pkill -x "$APP_NAME" 2>/dev/null || true

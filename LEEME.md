@@ -11,9 +11,17 @@ Capa solo lee: nunca le envía órdenes a la impresora. Tampoco usa la nube de B
 
 ## Instalar
 
-1. Haz doble clic en `Instalar.command`. Si macOS no lo deja abrir, abre Terminal, escribe `bash` seguido de un espacio, arrastra `Instalar.command` a la ventana y pulsa Intro.
+Abre Terminal y ejecuta:
 
-2. El instalador compila la app en tu Mac, la copia a Aplicaciones y la abre. Tarda un par de minutos.
+```
+git clone https://github.com/marxo983/bambu-widget-mac.git
+cd bambu-widget-mac
+bash Instalar.command
+```
+
+Si descargaste el ZIP desde GitHub en lugar de clonar: abre Terminal, escribe `bash` seguido de un espacio, arrastra `Instalar.command` a la ventana y pulsa Intro. Con doble clic no abre, porque el archivo llega sin permiso de ejecución.
+
+El instalador compila la app en tu Mac, la copia a Aplicaciones y la abre. Tarda un par de minutos.
 
 Si faltan las herramientas de línea de comandos de Apple, se abre una ventana de macOS para instalarlas (son gratis). Cuando termine, ejecuta el instalador otra vez.
 
@@ -53,7 +61,7 @@ Algunas versiones de macOS solo muestran widgets de apps firmadas con un certifi
 
 Mientras tanto funciona la **tarjeta del escritorio**: en el menú de Capa, activa *Tarjeta en el escritorio*. Tiene el mismo diseño, se puede arrastrar y cambia de tamaño con clic derecho.
 
-Para ver qué está pasando, ejecuta el instalador desde Terminal con `--diagnostico` al final (por ejemplo `bash Instalar.command --diagnostico` dentro de esta carpeta). El resultado se copia al portapapeles y no incluye el código de acceso.
+Para ver qué está pasando, ejecuta el instalador desde Terminal con `--diagnostico` al final (por ejemplo `bash Instalar.command --diagnostico` dentro de esta carpeta). El resultado se copia al portapapeles y no incluye el código de acceso. El instalador oculta los nombres de tus certificados, tu nombre de usuario y los nombres de la impresora y del archivo; aun así, léelo antes de pegarlo en un sitio público.
 
 ## Problemas comunes
 

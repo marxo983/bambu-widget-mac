@@ -35,7 +35,9 @@ cd bambu-widget-mac
 bash Instalar.command
 ```
 
-The installer compiles the app and the widget on your Mac, signs them, copies `Capa.app` to Applications and opens it. Its messages are in Spanish. `install.sh` runs the same installer.
+The installer compiles the app and the widget on your Mac, signs them, copies `Capa.app` to Applications and opens it. Its messages are in Spanish. `bash install.sh` runs the same installer.
+
+If you download the ZIP instead of cloning, run the installer the same way, with `bash`. Double-clicking `Instalar.command` does not work, because the file arrives without execute permission.
 
 If compilation fails, the installer copies the list of errors to the clipboard. Paste it into an issue.
 
@@ -75,7 +77,7 @@ To collect information about what is going wrong, run:
 bash Instalar.command --diagnostico
 ```
 
-The output is copied to the clipboard. It does not include the access code.
+The output is copied to the clipboard. It does not include the access code. The installer hides your certificate names, your user name, the printer name and the name of the file being printed, but read the output before you post it anywhere public.
 
 ## Troubleshooting
 
@@ -93,6 +95,7 @@ The output is copied to the clipboard. It does not include the access code.
 - **Photos** come from the camera service on port 6000, which the A1 and P1 series use to send single JPEG frames. Capa opens a connection, takes one frame and closes it.
 - **The widget** cannot reach the network. The app writes the status and a reduced copy of the photo to `~/Library/Application Support/Capa/Shared/`, and the sandboxed widget is allowed to read only that folder.
 - **Discovery** listens for the announcements Bambu printers broadcast on UDP port 2021, for a few seconds at a time.
+- **Photo archive** is optional. With **Guardar una copia de cada foto** turned on, full-resolution photos are saved to `Pictures/Capa`, one folder per print.
 
 ## Privacy and security
 
@@ -104,7 +107,6 @@ The output is copied to the clipboard. It does not include the access code.
 
 - Photos work with the A1 and P1 series. The X1, H2 and P2S series use a different video system that Capa does not read; on those models the widget shows status only.
 - The app is built from source on each Mac. A ready-to-run download would need a paid Apple Developer account for notarization.
-- With **Guardar una copia de cada foto** turned on, full-resolution photos are saved to `Pictures/Capa`, one folder per print.
 
 ## Uninstall
 
